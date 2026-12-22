@@ -1,0 +1,1177 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>24hWeb — High-Quality Websites Built in 24 Hours</title>
+  <meta name="description" content="We make high-quality websites in 24 hours, for any business or person who needs one. Fast, but never rushed. The anti-agency." />
+
+  <!-- Google Fonts: Plus Jakarta Sans (Display), Inter (Body), JetBrains Mono (24h Technical Markers) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    /* Base editorial styling & smooth scrolling */
+    body {
+      background-color: #FAF9F6;
+      color: #111111;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      overflow-x: hidden;
+    }
+
+    /* Subtle architectural grid lines in hero */
+    .architectural-grid {
+      background-size: 64px 64px;
+      background-image: 
+        linear-gradient(to right, rgba(17, 17, 17, 0.035) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(17, 17, 17, 0.035) 1px, transparent 1px);
+    }
+
+    /* Subtle scroll reveal animation */
+    .reveal {
+      opacity: 0;
+      transform: translateY(16px);
+      transition: opacity 0.65s cubic-bezier(0.16, 1, 0.3, 1), transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Smooth accordion content transition */
+    .accordion-content {
+      display: grid;
+      grid-template-rows: 0fr;
+      transition: grid-template-rows 0.32s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .accordion-item[data-open="true"] .accordion-content {
+      grid-template-rows: 1fr;
+    }
+    .accordion-inner {
+      overflow: hidden;
+    }
+    .accordion-icon {
+      transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .accordion-item[data-open="true"] .accordion-icon {
+      transform: rotate(45deg);
+    }
+
+    /* Drawer backdrop & panel transitions */
+    .drawer-backdrop {
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s ease;
+    }
+    .drawer-backdrop.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+    .drawer-panel {
+      transform: translateX(100%);
+      transition: transform 0.38s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .drawer-backdrop.open .drawer-panel {
+      transform: translateX(0);
+    }
+
+    /* Custom selection color */
+    ::selection {
+      background-color: #111111;
+      color: #FAF9F6;
+    }
+  .w-1\.5{width:.375rem}.h-1\.5{height:.375rem}.w-20{width:5rem}.h-20{height:5rem}.object-cover{object-fit:cover}.border-2{border-width:2px}.border-vermilion{--tw-border-opacity:1;border-color:rgb(224 62 26/var(--tw-border-opacity,1))}.leading-\[1\.1\]{line-height:1.1}@media (min-width:640px){.sm\:w-24{width:6rem}.sm\:h-24{height:6rem}}</style>
+  <style>*,:after,:before{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/*! tailwindcss v3.4.19 | MIT License | https://tailwindcss.com*/*,:after,:before{box-sizing:border-box;border:0 solid #e5e7eb}:after,:before{--tw-content:""}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;-moz-tab-size:4;-o-tab-size:4;tab-size:4;font-family:Inter,sans-serif;font-feature-settings:normal;font-variation-settings:normal;-webkit-tap-highlight-color:transparent}body{margin:0;line-height:inherit}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:JetBrains Mono,monospace;font-feature-settings:normal;font-variation-settings:normal;font-size:1em}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}button,input,optgroup,select,textarea{font-family:inherit;font-feature-settings:inherit;font-variation-settings:inherit;font-size:100%;font-weight:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0}fieldset,legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::-moz-placeholder,textarea::-moz-placeholder{opacity:1;color:#9ca3af}input::placeholder,textarea::placeholder{opacity:1;color:#9ca3af}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{max-width:100%;height:auto}[hidden]:where(:not([hidden=until-found])){display:none}.fixed{position:fixed}.relative{position:relative}.sticky{position:sticky}.inset-0{inset:0}.top-0{top:0}.z-40{z-index:40}.z-50{z-index:50}.mx-auto{margin-left:auto;margin-right:auto}.mb-10{margin-bottom:2.5rem}.mb-12{margin-bottom:3rem}.mb-14{margin-bottom:3.5rem}.mb-2{margin-bottom:.5rem}.mb-3{margin-bottom:.75rem}.mb-6{margin-bottom:1.5rem}.mb-7{margin-bottom:1.75rem}.mb-8{margin-bottom:2rem}.mb-9{margin-bottom:2.25rem}.mt-0\.5{margin-top:.125rem}.mt-10{margin-top:2.5rem}.mt-16{margin-top:4rem}.mt-2{margin-top:.5rem}.mt-3{margin-top:.75rem}.mt-4{margin-top:1rem}.mt-7{margin-top:1.75rem}.mt-8{margin-top:2rem}.block{display:block}.flex{display:flex}.inline-flex{display:inline-flex}.grid{display:grid}.hidden{display:none}.h-10{height:2.5rem}.h-12{height:3rem}.h-16{height:4rem}.h-3\.5{height:.875rem}.h-4{height:1rem}.h-5{height:1.25rem}.h-6{height:1.5rem}.h-7{height:1.75rem}.h-8{height:2rem}.h-9{height:2.25rem}.h-full{height:100%}.w-10{width:2.5rem}.w-12{width:3rem}.w-3\.5{width:.875rem}.w-4{width:1rem}.w-5{width:1.25rem}.w-6{width:1.5rem}.w-7{width:1.75rem}.w-8{width:2rem}.w-9{width:2.25rem}.w-full{width:100%}.max-w-2xl{max-width:42rem}.max-w-3xl{max-width:48rem}.max-w-4xl{max-width:56rem}.max-w-6xl{max-width:72rem}.max-w-lg{max-width:32rem}.max-w-xl{max-width:36rem}.shrink-0{flex-shrink:0}.transform{transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.cursor-pointer{cursor:pointer}.resize-none{resize:none}.grid-cols-1{grid-template-columns:repeat(1,minmax(0,1fr))}.flex-col{flex-direction:column}.items-start{align-items:flex-start}.items-center{align-items:center}.items-baseline{align-items:baseline}.justify-end{justify-content:flex-end}.justify-center{justify-content:center}.justify-between{justify-content:space-between}.gap-2{gap:.5rem}.gap-2\.5{gap:.625rem}.gap-3{gap:.75rem}.gap-3\.5{gap:.875rem}.gap-4{gap:1rem}.gap-5{gap:1.25rem}.gap-6{gap:1.5rem}.gap-7{gap:1.75rem}.space-y-4>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1rem*var(--tw-space-y-reverse))}.space-y-5>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1.25rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1.25rem*var(--tw-space-y-reverse))}.divide-y>:not([hidden])~:not([hidden]){--tw-divide-y-reverse:0;border-top-width:calc(1px*(1 - var(--tw-divide-y-reverse)));border-bottom-width:calc(1px*var(--tw-divide-y-reverse))}.divide-hairline>:not([hidden])~:not([hidden]){--tw-divide-opacity:1;border-color:rgb(229 228 223/var(--tw-divide-opacity,1))}.overflow-y-auto{overflow-y:auto}.scroll-smooth{scroll-behavior:smooth}.rounded{border-radius:.25rem}.rounded-2xl{border-radius:1rem}.rounded-3xl{border-radius:1.5rem}.rounded-full{border-radius:9999px}.rounded-lg{border-radius:.5rem}.rounded-md{border-radius:.375rem}.rounded-xl{border-radius:.75rem}.border{border-width:1px}.border-b{border-bottom-width:1px}.border-l{border-left-width:1px}.border-t{border-top-width:1px}.border-hairline{--tw-border-opacity:1;border-color:rgb(229 228 223/var(--tw-border-opacity,1))}.border-obsidian{--tw-border-opacity:1;border-color:rgb(17 17 17/var(--tw-border-opacity,1))}.border-vermilion\/25{border-color:rgba(224,62,26,.25)}.border-vermilion\/30{border-color:rgba(224,62,26,.3)}.border-white\/10{border-color:hsla(0,0%,100%,.1)}.border-white\/15{border-color:hsla(0,0%,100%,.15)}.bg-alabaster{--tw-bg-opacity:1;background-color:rgb(250 249 246/var(--tw-bg-opacity,1))}.bg-alabaster\/90{background-color:hsla(45,29%,97%,.9)}.bg-obsidian{--tw-bg-opacity:1;background-color:rgb(17 17 17/var(--tw-bg-opacity,1))}.bg-obsidian\/45{background-color:hsla(0,0%,7%,.45)}.bg-surface{--tw-bg-opacity:1;background-color:rgb(243 242 237/var(--tw-bg-opacity,1))}.bg-surface\/40{background-color:hsla(50,20%,94%,.4)}.bg-surface\/50{background-color:hsla(50,20%,94%,.5)}.bg-surface\/70{background-color:hsla(50,20%,94%,.7)}.bg-surface\/80{background-color:hsla(50,20%,94%,.8)}.bg-vermilion{--tw-bg-opacity:1;background-color:rgb(224 62 26/var(--tw-bg-opacity,1))}.bg-vermilion\/10{background-color:rgba(224,62,26,.1)}.bg-vermilion\/15{background-color:rgba(224,62,26,.15)}.bg-white\/10{background-color:hsla(0,0%,100%,.1)}.p-4{padding:1rem}.p-6{padding:1.5rem}.p-7{padding:1.75rem}.px-2\.5{padding-left:.625rem;padding-right:.625rem}.px-3{padding-left:.75rem;padding-right:.75rem}.px-3\.5{padding-left:.875rem;padding-right:.875rem}.px-4{padding-left:1rem;padding-right:1rem}.px-5{padding-left:1.25rem;padding-right:1.25rem}.px-6{padding-left:1.5rem;padding-right:1.5rem}.px-8{padding-left:2rem;padding-right:2rem}.py-1{padding-top:.25rem;padding-bottom:.25rem}.py-1\.5{padding-top:.375rem;padding-bottom:.375rem}.py-12{padding-top:3rem;padding-bottom:3rem}.py-2{padding-top:.5rem;padding-bottom:.5rem}.py-2\.5{padding-top:.625rem;padding-bottom:.625rem}.py-20{padding-top:5rem;padding-bottom:5rem}.py-3{padding-top:.75rem;padding-bottom:.75rem}.py-4{padding-top:1rem;padding-bottom:1rem}.py-5{padding-top:1.25rem;padding-bottom:1.25rem}.py-8{padding-top:2rem;padding-bottom:2rem}.pb-20{padding-bottom:5rem}.pb-6{padding-bottom:1.5rem}.pb-8{padding-bottom:2rem}.pr-8{padding-right:2rem}.pt-14{padding-top:3.5rem}.pt-3\.5{padding-top:.875rem}.pt-6{padding-top:1.5rem}.pt-8{padding-top:2rem}.text-left{text-align:left}.text-center{text-align:center}.font-display{font-family:Plus Jakarta Sans,Inter,sans-serif}.font-mono{font-family:JetBrains Mono,monospace}.text-2xl{font-size:1.5rem;line-height:2rem}.text-3xl{font-size:1.875rem;line-height:2.25rem}.text-4xl{font-size:2.25rem;line-height:2.5rem}.text-5xl{font-size:3rem;line-height:1}.text-\[11px\]{font-size:11px}.text-base{font-size:1rem;line-height:1.5rem}.text-lg{font-size:1.125rem;line-height:1.75rem}.text-sm{font-size:.875rem;line-height:1.25rem}.text-xl{font-size:1.25rem;line-height:1.75rem}.text-xs{font-size:.75rem;line-height:1rem}.font-bold{font-weight:700}.font-extrabold{font-weight:800}.font-medium{font-weight:500}.font-normal{font-weight:400}.font-semibold{font-weight:600}.uppercase{text-transform:uppercase}.leading-\[1\.04\]{line-height:1.04}.leading-relaxed{line-height:1.625}.leading-tight{line-height:1.25}.tracking-tight{letter-spacing:-.025em}.tracking-tightest{letter-spacing:-.04em}.tracking-wider{letter-spacing:.05em}.tracking-widest{letter-spacing:.1em}.text-alabaster{--tw-text-opacity:1;color:rgb(250 249 246/var(--tw-text-opacity,1))}.text-emerald-400{--tw-text-opacity:1;color:rgb(52 211 153/var(--tw-text-opacity,1))}.text-obsidian{--tw-text-opacity:1;color:rgb(17 17 17/var(--tw-text-opacity,1))}.text-stone{--tw-text-opacity:1;color:rgb(87 86 82/var(--tw-text-opacity,1))}.text-stone\/70{color:rgba(87,86,82,.7)}.text-vermilion{--tw-text-opacity:1;color:rgb(224 62 26/var(--tw-text-opacity,1))}.text-white\/60{color:hsla(0,0%,100%,.6)}.text-white\/75{color:hsla(0,0%,100%,.75)}.text-white\/90{color:hsla(0,0%,100%,.9)}.antialiased{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}.placeholder-stone\/60::-moz-placeholder{color:rgba(87,86,82,.6)}.placeholder-stone\/60::placeholder{color:rgba(87,86,82,.6)}.shadow-2xl{--tw-shadow:0 25px 50px -12px rgba(0,0,0,.25);--tw-shadow-colored:0 25px 50px -12px var(--tw-shadow-color)}.shadow-2xl,.shadow-sm{box-shadow:var(--tw-ring-offset-shadow,0 0 #0000),var(--tw-ring-shadow,0 0 #0000),var(--tw-shadow)}.shadow-sm{--tw-shadow:0 1px 2px 0 rgba(0,0,0,.05);--tw-shadow-colored:0 1px 2px 0 var(--tw-shadow-color)}.shadow-xl{--tw-shadow:0 20px 25px -5px rgba(0,0,0,.1),0 8px 10px -6px rgba(0,0,0,.1);--tw-shadow-colored:0 20px 25px -5px var(--tw-shadow-color),0 8px 10px -6px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow,0 0 #0000),var(--tw-ring-shadow,0 0 #0000),var(--tw-shadow)}.grayscale{--tw-grayscale:grayscale(100%);filter:var(--tw-blur) var(--tw-brightness) var(--tw-contrast) var(--tw-grayscale) var(--tw-hue-rotate) var(--tw-invert) var(--tw-saturate) var(--tw-sepia) var(--tw-drop-shadow)}.backdrop-blur-md{--tw-backdrop-blur:blur(12px);-webkit-backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia);backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia)}.transition{transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,-webkit-backdrop-filter;transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,backdrop-filter;transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,backdrop-filter,-webkit-backdrop-filter;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.transition-all{transition-property:all;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.transition-colors{transition-property:color,background-color,border-color,text-decoration-color,fill,stroke;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.transition-transform{transition-property:transform;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.duration-200{transition-duration:.2s}.duration-300{transition-duration:.3s}.selection\:bg-obsidian ::-moz-selection{--tw-bg-opacity:1;background-color:rgb(17 17 17/var(--tw-bg-opacity,1))}.selection\:bg-obsidian ::selection{--tw-bg-opacity:1;background-color:rgb(17 17 17/var(--tw-bg-opacity,1))}.selection\:text-alabaster ::-moz-selection{--tw-text-opacity:1;color:rgb(250 249 246/var(--tw-text-opacity,1))}.selection\:text-alabaster ::selection{--tw-text-opacity:1;color:rgb(250 249 246/var(--tw-text-opacity,1))}.selection\:bg-obsidian::-moz-selection{--tw-bg-opacity:1;background-color:rgb(17 17 17/var(--tw-bg-opacity,1))}.selection\:bg-obsidian::selection{--tw-bg-opacity:1;background-color:rgb(17 17 17/var(--tw-bg-opacity,1))}.selection\:text-alabaster::-moz-selection{--tw-text-opacity:1;color:rgb(250 249 246/var(--tw-text-opacity,1))}.selection\:text-alabaster::selection{--tw-text-opacity:1;color:rgb(250 249 246/var(--tw-text-opacity,1))}.hover\:bg-obsidian:hover{--tw-bg-opacity:1;background-color:rgb(17 17 17/var(--tw-bg-opacity,1))}.hover\:bg-vermilion:hover{--tw-bg-opacity:1;background-color:rgb(224 62 26/var(--tw-bg-opacity,1))}.hover\:bg-vermilionDark:hover{--tw-bg-opacity:1;background-color:rgb(195 49 17/var(--tw-bg-opacity,1))}.hover\:text-alabaster:hover{--tw-text-opacity:1;color:rgb(250 249 246/var(--tw-text-opacity,1))}.hover\:text-obsidian:hover{--tw-text-opacity:1;color:rgb(17 17 17/var(--tw-text-opacity,1))}.hover\:text-vermilion:hover{--tw-text-opacity:1;color:rgb(224 62 26/var(--tw-text-opacity,1))}.focus\:border-obsidian:focus{--tw-border-opacity:1;border-color:rgb(17 17 17/var(--tw-border-opacity,1))}.focus\:bg-alabaster:focus{--tw-bg-opacity:1;background-color:rgb(250 249 246/var(--tw-bg-opacity,1))}.focus\:outline-none:focus{outline:2px solid transparent;outline-offset:2px}.focus\:ring-2:focus{--tw-ring-offset-shadow:var(--tw-ring-inset) 0 0 0 var(--tw-ring-offset-width) var(--tw-ring-offset-color);--tw-ring-shadow:var(--tw-ring-inset) 0 0 0 calc(2px + var(--tw-ring-offset-width)) var(--tw-ring-color);box-shadow:var(--tw-ring-offset-shadow),var(--tw-ring-shadow),var(--tw-shadow,0 0 #0000)}.focus\:ring-obsidian:focus{--tw-ring-opacity:1;--tw-ring-color:rgb(17 17 17/var(--tw-ring-opacity,1))}.focus\:ring-vermilion:focus{--tw-ring-opacity:1;--tw-ring-color:rgb(224 62 26/var(--tw-ring-opacity,1))}.focus\:ring-offset-2:focus{--tw-ring-offset-width:2px}.focus\:ring-offset-alabaster:focus{--tw-ring-offset-color:#faf9f6}.focus\:ring-offset-obsidian:focus{--tw-ring-offset-color:#111}.active\:scale-\[0\.99\]:active{--tw-scale-x:0.99;--tw-scale-y:0.99}.active\:scale-\[0\.99\]:active,.group:hover .group-hover\:scale-105{transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.group:hover .group-hover\:scale-105{--tw-scale-x:1.05;--tw-scale-y:1.05}.group:hover .group-hover\:border-obsidian{--tw-border-opacity:1;border-color:rgb(17 17 17/var(--tw-border-opacity,1))}.group:hover .group-hover\:text-vermilion{--tw-text-opacity:1;color:rgb(224 62 26/var(--tw-text-opacity,1))}@media (min-width:640px){.sm\:mb-14{margin-bottom:3.5rem}.sm\:mb-16{margin-bottom:4rem}.sm\:mt-24{margin-top:6rem}.sm\:h-20{height:5rem}.sm\:grid-cols-3{grid-template-columns:repeat(3,minmax(0,1fr))}.sm\:flex-row{flex-direction:row}.sm\:items-end{align-items:flex-end}.sm\:items-center{align-items:center}.sm\:gap-8{gap:2rem}.sm\:p-10{padding:2.5rem}.sm\:p-11{padding:2.75rem}.sm\:p-9{padding:2.25rem}.sm\:px-5{padding-left:1.25rem;padding-right:1.25rem}.sm\:px-8{padding-left:2rem;padding-right:2rem}.sm\:py-16{padding-top:4rem;padding-bottom:4rem}.sm\:py-28{padding-top:7rem;padding-bottom:7rem}.sm\:py-6{padding-top:1.5rem;padding-bottom:1.5rem}.sm\:pb-32{padding-bottom:8rem}.sm\:pt-24{padding-top:6rem}.sm\:text-2xl{font-size:1.5rem;line-height:2rem}.sm\:text-3xl{font-size:1.875rem;line-height:2.25rem}.sm\:text-5xl{font-size:3rem;line-height:1}.sm\:text-6xl{font-size:3.75rem;line-height:1}.sm\:text-base{font-size:1rem;line-height:1.5rem}.sm\:text-lg{font-size:1.125rem;line-height:1.75rem}.sm\:text-sm{font-size:.875rem;line-height:1.25rem}.sm\:text-xl{font-size:1.25rem;line-height:1.75rem}.sm\:text-xs{font-size:.75rem;line-height:1rem}}@media (min-width:768px){.md\:flex{display:flex}.md\:grid-cols-3{grid-template-columns:repeat(3,minmax(0,1fr))}}@media (min-width:1024px){.lg\:grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}.lg\:gap-8{gap:2rem}.lg\:text-2xl{font-size:1.5rem;line-height:2rem}.lg\:text-\[4\.5rem\]{font-size:4.5rem}}</style>
+</head>
+<body class="bg-alabaster text-obsidian selection:bg-obsidian selection:text-alabaster">
+
+  <!-- ===================================================================== -->
+  <!-- 1. MINIMAL EDITORIAL NAVIGATION                                       -->
+  <!-- ===================================================================== -->
+  <header class="sticky top-0 z-40 bg-alabaster/90 backdrop-blur-md border-b border-hairline">
+    <div class="max-w-6xl mx-auto px-5 sm:px-8 h-16 sm:h-20 flex items-center justify-between">
+      <!-- Brand Wordmark -->
+      <a href="#" class="inline-flex items-center gap-2.5 group focus:outline-none">
+        <span class="w-7 h-7 rounded-lg bg-obsidian text-alabaster flex items-center justify-center transition-transform duration-300 group-hover:scale-105">
+          <svg class="w-4 h-4 text-vermilion" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"></path>
+          </svg>
+        </span>
+        <span class="font-display font-extrabold text-xl tracking-tight text-obsidian">24hWeb</span>
+      </a>
+
+      <!-- Desktop Anchor Links -->
+      <nav aria-label="Primary Navigation" class="hidden md:flex items-center gap-7 text-sm font-medium text-stone">
+        <a href="#how-it-works" class="hover:text-obsidian transition-colors py-2">How it works</a>
+        <a href="#anti-agency" class="hover:text-obsidian transition-colors py-2">Why us</a>
+        <a href="#pricing" class="hover:text-obsidian transition-colors py-2">Pricing</a>
+        <a href="#faq" class="hover:text-obsidian transition-colors py-2">Questions</a>
+      </nav>
+
+      <!-- Single Crisp Nav Action -->
+      <div class="flex items-center gap-3">
+        <button 
+          type="button"
+          data-open-drawer
+          class="inline-flex items-center justify-center gap-2 rounded-full bg-obsidian text-alabaster hover:bg-vermilion transition-colors duration-200 text-xs sm:text-sm font-medium px-4 sm:px-5 py-2.5 cursor-pointer focus:outline-none focus:ring-2 focus:ring-obsidian focus:ring-offset-2 focus:ring-offset-alabaster">
+          <span>Get Started</span>
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3"></path>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- ===================================================================== -->
+    <!-- 2. HERO SECTION                                                       -->
+    <!-- ===================================================================== -->
+    <section class="relative architectural-grid border-b border-hairline pt-14 pb-20 sm:pt-24 sm:pb-32">
+      <div class="max-w-6xl mx-auto px-5 sm:px-8">
+        <div class="max-w-4xl">
+          <!-- Crisp Mono Eyebrow Tag -->
+          <div class="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-surface border border-hairline mb-8">
+            <svg class="w-3.5 h-3.5 text-vermilion" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="12" cy="12" r="9"></circle>
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 7v5l3 2"></path>
+            </svg>
+            <span class="font-mono text-xs uppercase tracking-wider text-obsidian font-medium">
+              The Anti-Agency · Built in 24 Hours
+            </span>
+          </div>
+
+          <!-- Strong Unmistakable Headline -->
+          <h1 class="font-display font-extrabold text-4xl sm:text-6xl lg:text-[4.5rem] text-obsidian tracking-tightest leading-[1.04] mb-7">
+            A high-quality website, built properly in 24 hours.
+          </h1>
+
+          <!-- Clear, Human Subheadline (5-Second Value Comprehension) -->
+          <p class="text-lg sm:text-xl lg:text-2xl text-stone font-normal leading-relaxed max-w-2xl mb-10">
+            For any business or person who needs one. Fast, but never rushed. No endless meetings, no long proposals, no jargon, and no passing you between people. You tell us what you need—we build it properly.
+          </p>
+
+          <!-- ONE Clear Primary CTA Button -->
+          <div class="flex flex-col sm:flex-row sm:items-center gap-5">
+            <button 
+              type="button"
+              data-open-drawer
+              class="inline-flex items-center justify-center gap-3 rounded-full bg-obsidian text-alabaster hover:bg-vermilion active:scale-[0.99] transition-all duration-200 font-display font-bold text-base sm:text-lg px-8 py-4 sm:py-4.5 shadow-sm cursor-pointer focus:outline-none focus:ring-2 focus:ring-vermilion focus:ring-offset-2 focus:ring-offset-alabaster">
+              <span>Start Your 24h Build</span>
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3"></path>
+              </svg>
+            </button>
+
+            <span class="inline-flex items-center gap-2 font-mono text-xs text-stone">
+              <svg class="w-4 h-4 text-vermilion shrink-0" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+              </svg>
+              <span>See your website before you pay a dime.</span>
+            </span>
+          </div>
+        </div>
+
+        <!-- Architectural Guarantee Strip -->
+        <div class="mt-16 sm:mt-24 pt-8 border-t border-hairline grid grid-cols-1 sm:grid-cols-3 gap-6 sm:gap-8">
+          <div class="flex items-start gap-3.5">
+            <div class="w-9 h-9 rounded-xl bg-surface border border-hairline flex items-center justify-center shrink-0 text-vermilion">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"></path>
+              </svg>
+            </div>
+            <div>
+              <p class="font-display font-bold text-sm text-obsidian">Zero agency bloat</p>
+              <p class="text-sm text-stone mt-0.5">You talk directly to the builder—no account managers or middlemen.</p>
+            </div>
+          </div>
+          <div class="flex items-start gap-3.5">
+            <div class="w-9 h-9 rounded-xl bg-surface border border-hairline flex items-center justify-center shrink-0 text-vermilion">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24" aria-hidden="true">
+                <circle cx="12" cy="12" r="9"></circle>
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 7v5l3 3"></path>
+              </svg>
+            </div>
+            <div>
+              <p class="font-display font-bold text-sm text-obsidian">Fast, never rushed</p>
+              <p class="text-sm text-stone mt-0.5">Focused, dedicated craftsmanship compressed into one clear day.</p>
+            </div>
+          </div>
+          <div class="flex items-start gap-3.5">
+            <div class="w-9 h-9 rounded-xl bg-surface border border-hairline flex items-center justify-center shrink-0 text-vermilion">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"></path>
+              </svg>
+            </div>
+            <div>
+              <p class="font-display font-bold text-sm text-obsidian">Zero lock-in</p>
+              <p class="text-sm text-stone mt-0.5">One predictable monthly plan with no upfront setup fees or long contracts.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- 3. HOW IT WORKS (LINEAR 3-STEP BREAKDOWN)                             -->
+    <!-- ===================================================================== -->
+    <section id="how-it-works" class="py-20 sm:py-28 border-b border-hairline">
+      <div class="max-w-6xl mx-auto px-5 sm:px-8">
+        <div class="max-w-2xl mb-14 sm:mb-16 reveal">
+          <div class="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-widest text-vermilion font-medium mb-3">
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M13 5l7 7-7 7M5 5l7 7-7 7"></path>
+            </svg>
+            <span>How it works</span>
+          </div>
+          <h2 class="font-display font-bold text-3xl sm:text-5xl text-obsidian tracking-tight leading-tight">
+            Three steps. One day. Done.
+          </h2>
+          <p class="text-base sm:text-lg text-stone mt-4 leading-relaxed">
+            Most websites stall before a single line of code is written. We stripped away everything that slows down launching a great site.
+          </p>
+        </div>
+
+        <!-- 3-Step Architectural Grid -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8">
+          <!-- Step 1 -->
+          <div class="reveal bg-surface/70 border border-hairline rounded-2xl p-7 sm:p-9 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-8">
+                <span class="font-mono text-xs font-medium px-3 py-1 rounded-full bg-alabaster border border-hairline text-obsidian">
+                  Step 01 · 5 mins
+                </span>
+                <div class="w-10 h-10 rounded-xl bg-alabaster border border-hairline flex items-center justify-center text-obsidian">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"></path>
+                  </svg>
+                </div>
+              </div>
+              <h3 class="font-display font-bold text-xl sm:text-2xl text-obsidian mb-3">
+                Tell us what you need
+              </h3>
+              <p class="text-stone text-base leading-relaxed">
+                Fill out a short, plain-English brief. Share what you do, who your site is for, and any notes you already have. No pitch decks or discovery calls.
+              </p>
+            </div>
+          </div>
+
+          <!-- Step 2 -->
+          <div class="reveal bg-surface/70 border border-hairline rounded-2xl p-7 sm:p-9 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-8">
+                <span class="font-mono text-xs font-medium px-3 py-1 rounded-full bg-obsidian text-alabaster">
+                  Step 02 · 24 hours
+                </span>
+                <div class="w-10 h-10 rounded-xl bg-obsidian flex items-center justify-center text-vermilion">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"></path>
+                  </svg>
+                </div>
+              </div>
+              <h3 class="font-display font-bold text-xl sm:text-2xl text-obsidian mb-3">
+                We build it properly
+              </h3>
+              <p class="text-stone text-base leading-relaxed">
+                We dedicate our full focus to designing, writing, and building your website from scratch. Fast because we eliminate wasted time—never because we cut corners.
+              </p>
+            </div>
+          </div>
+
+          <!-- Step 3 -->
+          <div class="reveal bg-surface/70 border border-hairline rounded-2xl p-7 sm:p-9 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-8">
+                <span class="font-mono text-xs font-medium px-3 py-1 rounded-full bg-alabaster border border-hairline text-obsidian">
+                  Step 03 · Go live
+                </span>
+                <div class="w-10 h-10 rounded-xl bg-alabaster border border-hairline flex items-center justify-center text-obsidian">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9a9 9 0 01-9-9m9 9c1.657 0 3-4.03 3-9s-1.343-9-3-9m0 18c-1.657 0-3-4.03-3-9s1.343-9 3-9m-9 9a9 9 0 019-9"></path>
+                  </svg>
+                </div>
+              </div>
+              <h3 class="font-display font-bold text-xl sm:text-2xl text-obsidian mb-3">
+                Preview, approve & launch
+              </h3>
+              <p class="text-stone text-base leading-relaxed">
+                Review your live website preview within 24 hours. Once you love how it looks, we connect your domain and handle everything from there.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- 4. WHY WE'RE DIFFERENT (THE ANTI-AGENCY)                              -->
+    <!-- ===================================================================== -->
+    <section id="anti-agency" class="py-20 sm:py-28 border-b border-hairline bg-surface/50">
+      <div class="max-w-6xl mx-auto px-5 sm:px-8">
+        <div class="max-w-2xl mb-14 sm:mb-16 reveal">
+          <div class="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-widest text-vermilion font-medium mb-3">
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M8 7h12m0 0l-4-4m4 4l-4 4m0 6H4m0 0l4 4m-4-4l4-4"></path>
+            </svg>
+            <span>The Anti-Agency</span>
+          </div>
+          <h2 class="font-display font-bold text-3xl sm:text-5xl text-obsidian tracking-tight leading-tight">
+            Why we don’t work like a traditional agency.
+          </h2>
+          <p class="text-base sm:text-lg text-stone mt-4 leading-relaxed">
+            Traditional agencies charge massive upfront fees to pay for their overhead and management layers—then bill extra every time you need a simple change.
+          </p>
+        </div>
+
+        <!-- High-Contrast Side-by-Side Comparison -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 lg:gap-8 reveal">
+          <!-- Column A: Traditional Agencies -->
+          <div class="rounded-2xl border border-hairline bg-alabaster p-7 sm:p-10">
+            <div class="flex items-center justify-between pb-6 mb-6 border-b border-hairline">
+              <div class="flex items-center gap-2.5">
+                <svg class="w-5 h-5 text-stone" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"></path>
+                </svg>
+                <span class="font-display font-bold text-lg sm:text-xl text-stone">Traditional Agencies</span>
+              </div>
+              <span class="font-mono text-xs text-stone px-2.5 py-1 rounded bg-surface">The slow, costly way</span>
+            </div>
+
+            <ul class="space-y-5 text-stone">
+              <li class="flex items-start gap-3.5">
+                <svg class="w-5 h-5 text-stone/70 shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24" aria-hidden="true">
+                  <circle cx="12" cy="12" r="9"></circle>
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M15 9l-6 6M9 9l6 6"></path>
+                </svg>
+                <div>
+                  <strong class="font-semibold text-obsidian block text-sm sm:text-base">Endless discovery calls</strong>
+                  <span class="text-sm leading-relaxed">Weeks spent on calendar invites before any real work begins.</span>
+                </div>
+              </li>
+              <li class="flex items-start gap-3.5">
+                <svg class="w-5 h-5 text-stone/70 shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24" aria-hidden="true">
+                  <circle cx="12" cy="12" r="9"></circle>
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M15 9l-6 6M9 9l6 6"></path>
+                </svg>
+                <div>
+                  <strong class="font-semibold text-obsidian block text-sm sm:text-base">Long proposals & heavy jargon</strong>
+                  <span class="text-sm leading-relaxed">Buzzwords used to pad timelines and justify five-figure quotes.</span>
+                </div>
+              </li>
+              <li class="flex items-start gap-3.5">
+                <svg class="w-5 h-5 text-stone/70 shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24" aria-hidden="true">
+                  <circle cx="12" cy="12" r="9"></circle>
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M15 9l-6 6M9 9l6 6"></path>
+                </svg>
+                <div>
+                  <strong class="font-semibold text-obsidian block text-sm sm:text-base">Passed between people</strong>
+                  <span class="text-sm leading-relaxed">Sold by a closer, handed to an account manager, outsourced to a junior.</span>
+                </div>
+              </li>
+              <li class="flex items-start gap-3.5">
+                <svg class="w-5 h-5 text-stone/70 shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24" aria-hidden="true">
+                  <circle cx="12" cy="12" r="9"></circle>
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M15 9l-6 6M9 9l6 6"></path>
+                </svg>
+                <div>
+                  <strong class="font-semibold text-obsidian block text-sm sm:text-base">Surprise invoices for small edits</strong>
+                  <span class="text-sm leading-relaxed">Swapping a photo or updating text turns into a support ticket and an extra bill.</span>
+                </div>
+              </li>
+            </ul>
+          </div>
+
+          <!-- Column B: 24hWeb (High-Contrast Dark Obsidian Card) -->
+          <div class="rounded-2xl bg-obsidian text-alabaster p-7 sm:p-10 shadow-sm">
+            <div class="flex items-center justify-between pb-6 mb-6 border-b border-white/15">
+              <div class="flex items-center gap-2.5">
+                <svg class="w-5 h-5 text-vermilion" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"></path>
+                </svg>
+                <span class="font-display font-bold text-lg sm:text-xl text-alabaster">24hWeb</span>
+              </div>
+              <span class="font-mono text-xs text-alabaster px-2.5 py-1 rounded bg-white/10">The direct way</span>
+            </div>
+
+            <ul class="space-y-5">
+              <li class="flex items-start gap-3.5">
+                <svg class="w-5 h-5 text-emerald-400 shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                </svg>
+                <div>
+                  <strong class="font-semibold text-alabaster block text-sm sm:text-base">Zero meetings required</strong>
+                  <span class="text-sm text-white/75 leading-relaxed">Tell us what you need in writing, on your own time, in five minutes.</span>
+                </div>
+              </li>
+              <li class="flex items-start gap-3.5">
+                <svg class="w-5 h-5 text-emerald-400 shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                </svg>
+                <div>
+                  <strong class="font-semibold text-alabaster block text-sm sm:text-base">Plain English, clear scope</strong>
+                  <span class="text-sm text-white/75 leading-relaxed">No buzzwords, no bloated proposals—just honest communication.</span>
+                </div>
+              </li>
+              <li class="flex items-start gap-3.5">
+                <svg class="w-5 h-5 text-emerald-400 shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                </svg>
+                <div>
+                  <strong class="font-semibold text-alabaster block text-sm sm:text-base">One senior team, start to finish</strong>
+                  <span class="text-sm text-white/75 leading-relaxed">The people reading your brief are the exact people designing and building your site.</span>
+                </div>
+              </li>
+              <li class="flex items-start gap-3.5">
+                <svg class="w-5 h-5 text-emerald-400 shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                </svg>
+                <div>
+                  <strong class="font-semibold text-alabaster block text-sm sm:text-base">Everything included in one monthly bill</strong>
+                  <span class="text-sm text-white/75 leading-relaxed">No big upfront invoice. One predictable payment that covers it all, so you can budget like any other bill.</span>
+                </div>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- ===================================================================== -->
+    <!-- 4B. DIRECT ACCESS / MEET OMAR (WHY WORK WITH US)                      -->
+    <!-- ===================================================================== -->
+    <section id="direct-access" class="py-20 sm:py-28 border-b border-hairline bg-alabaster">
+      <div class="max-w-3xl mx-auto px-5 sm:px-8">
+        <!-- Centered Header -->
+        <div class="text-center mb-12 sm:mb-14 reveal">
+          <div class="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-widest text-vermilion font-medium mb-4">
+            <span class="w-1.5 h-1.5 rounded-full bg-vermilion inline-block"></span>
+            <span>Why Work With Us</span>
+          </div>
+          <h2 class="font-display font-extrabold text-3xl sm:text-5xl text-obsidian tracking-tight leading-[1.1]">
+            Direct access.<br />
+            <span class="text-vermilion">Decisions without delays.</span>
+          </h2>
+          <p class="text-base sm:text-lg text-stone mt-5 leading-relaxed max-w-xl mx-auto">
+            You work directly with the person building your website. No account managers, no layers of approval and no messages passed through a chain of people.
+          </p>
+        </div>
+
+        <!-- 3 Stacked Feature Cards -->
+        <div class="space-y-4 mb-6 reveal">
+          <!-- Card 1 -->
+          <div class="rounded-2xl bg-surface/70 border border-hairline p-6 sm:p-7 flex items-start gap-4">
+            <div class="w-10 h-10 rounded-xl bg-alabaster border border-hairline flex items-center justify-center shrink-0 text-vermilion">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2v10z"></path>
+              </svg>
+            </div>
+            <div>
+              <h3 class="font-display font-bold text-base sm:text-lg text-obsidian">
+                Talk directly with the boss
+              </h3>
+              <p class="text-sm sm:text-base text-stone mt-1 leading-relaxed">
+                No gatekeepers, no call centres.
+              </p>
+            </div>
+          </div>
+
+          <!-- Card 2 -->
+          <div class="rounded-2xl bg-surface/70 border border-hairline p-6 sm:p-7 flex items-start gap-4">
+            <div class="w-10 h-10 rounded-xl bg-alabaster border border-hairline flex items-center justify-center shrink-0 text-vermilion">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"></path>
+              </svg>
+            </div>
+            <div>
+              <h3 class="font-display font-bold text-base sm:text-lg text-obsidian">
+                Keep things moving
+              </h3>
+              <p class="text-sm sm:text-base text-stone mt-1 leading-relaxed">
+                Direct feedback keeps decisions from getting stuck.
+              </p>
+            </div>
+          </div>
+
+          <!-- Card 3 -->
+          <div class="rounded-2xl bg-surface/70 border border-hairline p-6 sm:p-7 flex items-start gap-4">
+            <div class="w-10 h-10 rounded-xl bg-alabaster border border-hairline flex items-center justify-center shrink-0 text-vermilion">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"></path>
+              </svg>
+            </div>
+            <div>
+              <h3 class="font-display font-bold text-base sm:text-lg text-obsidian">
+                Personalized support
+              </h3>
+              <p class="text-sm sm:text-base text-stone mt-1 leading-relaxed">
+                Built around your business, not a script.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Meet Omar Founder Card (High-Contrast Obsidian Card matching Pricing) -->
+        <div class="rounded-3xl bg-obsidian text-alabaster p-7 sm:p-9 border border-obsidian shadow-xl reveal">
+          <div class="flex flex-col sm:flex-row items-start sm:items-center gap-6 mb-7">
+            <img
+              src="data:image/jpeg;base64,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"
+              alt="Omar — Founder of 24hWeb"
+              class="w-20 h-20 sm:w-24 sm:h-24 rounded-full object-cover border-2 border-vermilion shrink-0"
+            />
+            <div>
+              <h3 class="font-display font-bold text-xl sm:text-2xl text-alabaster">
+                Meet Omar
+              </h3>
+              <p class="text-sm sm:text-base text-white/75 mt-1.5 leading-relaxed">
+                Your direct point of contact for your website, updates and ongoing support.
+              </p>
+              <p class="text-sm sm:text-base font-medium text-vermilion mt-2">
+                One person accountable. Direct communication.
+              </p>
+            </div>
+          </div>
+
+          <a
+            href="mailto:oelmayaoui@gmail.com?subject=24hWeb%20Website%20Inquiry"
+            class="w-full inline-flex items-center justify-center gap-2 rounded-full bg-vermilion hover:bg-vermilionDark text-alabaster font-display font-bold text-base sm:text-lg py-4 px-8 transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-vermilion focus:ring-offset-2 focus:ring-offset-obsidian">
+            <span>Email me directly</span>
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.25" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M7 17L17 7M17 7H8M17 7v9"></path>
+            </svg>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- 5. SIMPLE, ALL-INCLUSIVE PRICING ($199/MONTH + EXACT 11 FEATURES)     -->
+    <!-- ===================================================================== -->
+    <section id="pricing" class="py-20 sm:py-28 border-b border-hairline">
+      <div class="max-w-6xl mx-auto px-5 sm:px-8">
+        <div class="max-w-2xl mx-auto text-center mb-12 sm:mb-16 reveal">
+          <div class="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-widest text-vermilion font-medium mb-3">
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M7 7h.01M7 3h5c.512 0 1.024.195 1.414.586l7 7a2 2 0 010 2.828l-7 7a2 2 0 01-2.828 0l-7-7A1.994 1.994 0 013 12V7a4 4 0 014-4z"></path>
+            </svg>
+            <span>Simple Pricing</span>
+          </div>
+          <h2 class="font-display font-bold text-3xl sm:text-5xl text-obsidian tracking-tight leading-tight">
+            One plan. Everything included.
+          </h2>
+          <p class="text-base sm:text-lg text-stone mt-4 leading-relaxed">
+            No big upfront invoice. No surprise quotes. One predictable monthly payment that covers all of it, so you can budget like any other bill.
+          </p>
+        </div>
+
+        <!-- Single Centered All-Inclusive Pricing Card -->
+        <div class="max-w-xl mx-auto reveal">
+          <div class="rounded-3xl bg-obsidian text-alabaster p-7 sm:p-11 border border-obsidian shadow-xl">
+            <!-- Top Pill Badge -->
+            <div class="inline-flex items-center px-3.5 py-1.5 rounded-full bg-vermilion/15 border border-vermilion/30 mb-7">
+              <span class="font-mono text-[11px] sm:text-xs font-medium uppercase tracking-wider text-vermilion">
+                Website + Hosting + Maintenance + Support
+              </span>
+            </div>
+
+            <!-- Price Display -->
+            <div class="flex items-baseline gap-2 mb-8 pb-8 border-b border-white/10">
+              <span class="font-display font-extrabold text-5xl sm:text-6xl text-alabaster tracking-tight">$199</span>
+              <span class="text-lg sm:text-xl text-white/60 font-medium">/month</span>
+            </div>
+
+            <!-- Exact 11 Features with Matching Bespoke SVG Icons -->
+            <ul class="space-y-4 mb-9 text-sm sm:text-base text-white/90">
+              <!-- 1. Custom website design for your business -->
+              <li class="flex items-center gap-3.5">
+                <svg class="w-5 h-5 text-vermilion shrink-0" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M12 19l7-7 3 3-7 7-3-3z"></path>
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"></path>
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M2 2l7.586 7.586"></path>
+                </svg>
+                <span>Custom website design for your business</span>
+              </li>
+
+              <!-- 2. Mobile-responsive, lead-focused layout -->
+              <li class="flex items-center gap-3.5">
+                <svg class="w-5 h-5 text-vermilion shrink-0" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24" aria-hidden="true">
+                  <rect x="6" y="2" width="12" height="20" rx="2.5"></rect>
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M12 18h.01"></path>
+                </svg>
+                <span>Mobile-responsive, lead-focused layout</span>
+              </li>
+
+              <!-- 3. Clear calls to action on every page -->
+              <li class="flex items-center gap-3.5">
+                <svg class="w-5 h-5 text-vermilion shrink-0" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"></path>
+                </svg>
+                <span>Clear calls to action on every page</span>
+              </li>
+
+              <!-- 4. A simple quote or contact form -->
+              <li class="flex items-center gap-3.5">
+                <svg class="w-5 h-5 text-vermilion shrink-0" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path>
+                </svg>
+                <span>A simple quote or contact form</span>
+              </li>
+
+              <!-- 5. Fast, reliable hosting with uptime monitoring -->
+              <li class="flex items-center gap-3.5">
+                <svg class="w-5 h-5 text-vermilion shrink-0" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24" aria-hidden="true">
+                  <rect x="3" y="4" width="18" height="6" rx="1.5"></rect>
+                  <rect x="3" y="14" width="18" height="6" rx="1.5"></rect>
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M7 7h.01M7 17h.01"></path>
+                </svg>
+                <span>Fast, reliable hosting with uptime monitoring</span>
+              </li>
+
+              <!-- 6. HTTPS, updates & security kept current -->
+              <li class="flex items-center gap-3.5">
+                <svg class="w-5 h-5 text-vermilion shrink-0" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                </svg>
+                <span>HTTPS, updates &amp; security kept current</span>
+              </li>
+
+              <!-- 7. Website launch within 24 hours -->
+              <li class="flex items-center gap-3.5">
+                <svg class="w-5 h-5 text-vermilion shrink-0" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24" aria-hidden="true">
+                  <circle cx="12" cy="12" r="9"></circle>
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M12 7v5l3 2"></path>
+                </svg>
+                <span>Website launch within 24 hours</span>
+              </li>
+
+              <!-- 8. Ongoing support when you need changes -->
+              <li class="flex items-center gap-3.5">
+                <svg class="w-5 h-5 text-vermilion shrink-0" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2v10z"></path>
+                </svg>
+                <span>Ongoing support when you need changes</span>
+              </li>
+
+              <!-- 9. Basic SEO titles & a sitemap -->
+              <li class="flex items-center gap-3.5">
+                <svg class="w-5 h-5 text-vermilion shrink-0" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24" aria-hidden="true">
+                  <circle cx="11" cy="11" r="7"></circle>
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M20 20l-3.5-3.5"></path>
+                </svg>
+                <span>Basic SEO titles &amp; a sitemap</span>
+              </li>
+
+              <!-- 10. Photos, copy and pages kept current -->
+              <li class="flex items-center gap-3.5">
+                <svg class="w-5 h-5 text-vermilion shrink-0" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24" aria-hidden="true">
+                  <rect x="3" y="3" width="18" height="18" rx="2.5"></rect>
+                  <circle cx="8.5" cy="8.5" r="1.5"></circle>
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M21 15l-5-5L5 21"></path>
+                </svg>
+                <span>Photos, copy and pages kept current</span>
+              </li>
+
+              <!-- 11. Cancel anytime, no long contract -->
+              <li class="flex items-center gap-3.5">
+                <svg class="w-5 h-5 text-vermilion shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"></path>
+                </svg>
+                <span>Cancel anytime, no long contract</span>
+              </li>
+            </ul>
+
+            <!-- Single Primary CTA Button -->
+            <button 
+              type="button"
+              data-open-drawer
+              class="w-full inline-flex items-center justify-center gap-2.5 rounded-full bg-vermilion hover:bg-vermilionDark text-alabaster font-display font-bold text-base sm:text-lg py-4 px-8 transition-colors duration-200 cursor-pointer focus:outline-none focus:ring-2 focus:ring-vermilion focus:ring-offset-2 focus:ring-offset-obsidian">
+              <span>Request My Free Preview</span>
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.25" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M7 17L17 7M17 7H8M17 7v9"></path>
+              </svg>
+            </button>
+
+            <p class="text-center text-xs sm:text-sm text-white/60 mt-4">
+              See how your website will look before you pay a dime.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- 6. COMMON QUESTIONS (ACCORDION FAQ)                                   -->
+    <!-- ===================================================================== -->
+    <section id="faq" class="py-20 sm:py-28 border-b border-hairline bg-surface/40">
+      <div class="max-w-3xl mx-auto px-5 sm:px-8">
+        <div class="mb-12 sm:mb-14 reveal">
+          <div class="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-widest text-vermilion font-medium mb-3">
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="12" cy="12" r="9"></circle>
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9.09 9a3 3 0 015.83 1c0 2-3 3-3 3m.08 4h.01"></path>
+            </svg>
+            <span>Common Questions</span>
+          </div>
+          <h2 class="font-display font-bold text-3xl sm:text-5xl text-obsidian tracking-tight leading-tight">
+            Straight answers.
+          </h2>
+        </div>
+
+        <div class="divide-y divide-hairline border-t border-b border-hairline reveal" id="faq-list">
+          <!-- FAQ 1 -->
+          <div class="accordion-item py-5 sm:py-6" data-open="true">
+            <button type="button" class="accordion-trigger w-full flex items-center justify-between gap-4 text-left cursor-pointer focus:outline-none group" aria-expanded="true">
+              <span class="font-display font-bold text-base sm:text-lg text-obsidian group-hover:text-vermilion transition-colors">
+                How can you build a good website in just 24 hours?
+              </span>
+              <span class="w-8 h-8 rounded-full border border-hairline bg-alabaster flex items-center justify-center shrink-0 text-obsidian group-hover:border-obsidian transition-colors">
+                <svg class="accordion-icon w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M12 5v14m-7-7h14"></path>
+                </svg>
+              </span>
+            </button>
+            <div class="accordion-content">
+              <div class="accordion-inner">
+                <p class="pt-3.5 pr-8 text-stone text-sm sm:text-base leading-relaxed">
+                  Most website projects take weeks because of bloated agency processes—sales calls, internal handoffs, and waiting days for simple replies. When we take on your build, we dedicate uninterrupted focus to your site for one full day. It is fast because there is zero wasted motion, not because we cut corners.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- FAQ 2 -->
+          <div class="accordion-item py-5 sm:py-6" data-open="false">
+            <button type="button" class="accordion-trigger w-full flex items-center justify-between gap-4 text-left cursor-pointer focus:outline-none group" aria-expanded="false">
+              <span class="font-display font-bold text-base sm:text-lg text-obsidian group-hover:text-vermilion transition-colors">
+                Do I need to have all my text and photos ready?
+              </span>
+              <span class="w-8 h-8 rounded-full border border-hairline bg-alabaster flex items-center justify-center shrink-0 text-obsidian group-hover:border-obsidian transition-colors">
+                <svg class="accordion-icon w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M12 5v14m-7-7h14"></path>
+                </svg>
+              </span>
+            </button>
+            <div class="accordion-content">
+              <div class="accordion-inner">
+                <p class="pt-3.5 pr-8 text-stone text-sm sm:text-base leading-relaxed">
+                  No. If you already have copy, logos, or photos, send them over. If you only have rough bullet points or a description of what you do, we write clear, persuasive copy for you and structure the entire site from scratch.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- FAQ 3 -->
+          <div class="accordion-item py-5 sm:py-6" data-open="false">
+            <button type="button" class="accordion-trigger w-full flex items-center justify-between gap-4 text-left cursor-pointer focus:outline-none group" aria-expanded="false">
+              <span class="font-display font-bold text-base sm:text-lg text-obsidian group-hover:text-vermilion transition-colors">
+                How do updates work after my site launches?
+              </span>
+              <span class="w-8 h-8 rounded-full border border-hairline bg-alabaster flex items-center justify-center shrink-0 text-obsidian group-hover:border-obsidian transition-colors">
+                <svg class="accordion-icon w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M12 5v14m-7-7h14"></path>
+                </svg>
+              </span>
+            </button>
+            <div class="accordion-content">
+              <div class="accordion-inner">
+                <p class="pt-3.5 pr-8 text-stone text-sm sm:text-base leading-relaxed">
+                  Whenever you want to swap photos, update prices, tweak text, or add new information, just send us a quick message. We handle the changes for you promptly at no extra charge.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- FAQ 4 -->
+          <div class="accordion-item py-5 sm:py-6" data-open="false">
+            <button type="button" class="accordion-trigger w-full flex items-center justify-between gap-4 text-left cursor-pointer focus:outline-none group" aria-expanded="false">
+              <span class="font-display font-bold text-base sm:text-lg text-obsidian group-hover:text-vermilion transition-colors">
+                What happens if I decide to cancel?
+              </span>
+              <span class="w-8 h-8 rounded-full border border-hairline bg-alabaster flex items-center justify-center shrink-0 text-obsidian group-hover:border-obsidian transition-colors">
+                <svg class="accordion-icon w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M12 5v14m-7-7h14"></path>
+                </svg>
+              </span>
+            </button>
+            <div class="accordion-content">
+              <div class="accordion-inner">
+                <p class="pt-3.5 pr-8 text-stone text-sm sm:text-base leading-relaxed">
+                  There are no long-term contracts or cancellation penalties. You can cancel your subscription anytime with a single message, and you always keep ownership of your own domain name.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- FAQ 5 -->
+          <div class="accordion-item py-5 sm:py-6" data-open="false">
+            <button type="button" class="accordion-trigger w-full flex items-center justify-between gap-4 text-left cursor-pointer focus:outline-none group" aria-expanded="false">
+              <span class="font-display font-bold text-base sm:text-lg text-obsidian group-hover:text-vermilion transition-colors">
+                Who is 24hWeb right for?
+              </span>
+              <span class="w-8 h-8 rounded-full border border-hairline bg-alabaster flex items-center justify-center shrink-0 text-obsidian group-hover:border-obsidian transition-colors">
+                <svg class="accordion-icon w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M12 5v14m-7-7h14"></path>
+                </svg>
+              </span>
+            </button>
+            <div class="accordion-content">
+              <div class="accordion-inner">
+                <p class="pt-3.5 pr-8 text-stone text-sm sm:text-base leading-relaxed">
+                  Any business, founder, consultant, local service, or individual who needs a sharp, trustworthy website quickly without paying thousands upfront or managing technical maintenance themselves.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===================================================================== -->
+  <!-- 7. MINIMAL EDITORIAL FOOTER                                           -->
+  <!-- ===================================================================== -->
+  <footer class="bg-alabaster py-12 sm:py-16">
+    <div class="max-w-6xl mx-auto px-5 sm:px-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
+      <div>
+        <a href="#" class="inline-flex items-center gap-2.5">
+          <span class="w-6 h-6 rounded-md bg-obsidian text-alabaster flex items-center justify-center">
+            <svg class="w-3.5 h-3.5 text-vermilion" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"></path>
+            </svg>
+          </span>
+          <span class="font-display font-extrabold text-lg tracking-tight text-obsidian">24hWeb</span>
+        </a>
+        <p class="text-sm text-stone mt-2">
+          High-quality websites built properly in 24 hours. Fast, never rushed.
+        </p>
+      </div>
+
+      <div class="flex flex-col sm:items-end gap-2">
+        <button 
+          type="button"
+          data-open-drawer
+          class="inline-flex items-center gap-2 text-sm font-display font-bold text-obsidian hover:text-vermilion transition-colors cursor-pointer">
+          <span>Start your 24h build</span>
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3"></path>
+          </svg>
+        </button>
+        <p class="font-mono text-xs text-stone">
+          © <span id="year"></span> 24hWeb. All rights reserved.
+        </p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ===================================================================== -->
+  <!-- 8. INTERACTIVE PROJECT BRIEF DRAWER (NO MEETINGS REQUIRED)            -->
+  <!-- ===================================================================== -->
+  <div id="brief-drawer" class="drawer-backdrop fixed inset-0 z-50 bg-obsidian/45 backdrop-blur-xs flex justify-end" role="dialog" aria-modal="true" aria-labelledby="drawer-title">
+    <div class="drawer-panel relative w-full max-w-lg bg-alabaster h-full overflow-y-auto shadow-2xl border-l border-hairline flex flex-col justify-between p-6 sm:p-10">
+      <div>
+        <!-- Drawer Header -->
+        <div class="flex items-center justify-between pb-6 border-b border-hairline">
+          <div class="inline-flex items-center gap-2">
+            <svg class="w-3.5 h-3.5 text-vermilion" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="12" cy="12" r="9"></circle>
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 7v5l3 2"></path>
+            </svg>
+            <span class="font-mono text-xs uppercase tracking-wider text-vermilion font-medium">24hWeb Brief</span>
+          </div>
+          <button 
+            type="button" 
+            id="close-drawer"
+            aria-label="Close project brief"
+            class="w-9 h-9 rounded-full border border-hairline bg-surface hover:bg-obsidian hover:text-alabaster flex items-center justify-center transition-colors cursor-pointer">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"></path>
+            </svg>
+          </button>
+        </div>
+
+        <!-- Form State -->
+        <div id="brief-form-container" class="mt-7">
+          <h3 id="drawer-title" class="font-display font-bold text-2xl sm:text-3xl text-obsidian tracking-tight">
+            Tell us what you need.
+          </h3>
+          <p class="text-sm sm:text-base text-stone mt-2 leading-relaxed">
+            No calls, no long forms, and nothing due upfront. Tell us about your business or project and we’ll build your preview within 24 hours.
+          </p>
+
+          <form id="brief-form" class="mt-7 space-y-5" novalidate>
+            <div>
+              <label for="client-name" class="block text-xs font-mono uppercase tracking-wider text-obsidian font-medium mb-2">
+                Your Name *
+              </label>
+              <input 
+                type="text" 
+                id="client-name" 
+                name="name" 
+                required
+                placeholder="Alex Morgan"
+                class="w-full rounded-xl bg-surface/80 border border-hairline px-4 py-3 text-obsidian placeholder-stone/60 text-sm sm:text-base focus:outline-none focus:border-obsidian focus:bg-alabaster transition-colors" />
+            </div>
+
+            <div>
+              <label for="client-email" class="block text-xs font-mono uppercase tracking-wider text-obsidian font-medium mb-2">
+                Email Address *
+              </label>
+              <input 
+                type="email" 
+                id="client-email" 
+                name="email" 
+                required
+                placeholder="alex@company.com"
+                class="w-full rounded-xl bg-surface/80 border border-hairline px-4 py-3 text-obsidian placeholder-stone/60 text-sm sm:text-base focus:outline-none focus:border-obsidian focus:bg-alabaster transition-colors" />
+            </div>
+
+            <div>
+              <label for="project-type" class="block text-xs font-mono uppercase tracking-wider text-obsidian font-medium mb-2">
+                What is the site for?
+              </label>
+              <select 
+                id="project-type" 
+                name="type"
+                class="w-full rounded-xl bg-surface/80 border border-hairline px-4 py-3 text-obsidian text-sm sm:text-base focus:outline-none focus:border-obsidian focus:bg-alabaster transition-colors">
+                <option value="Business / Company">Business or Company</option>
+                <option value="Local Service / Trade">Local Service or Trade</option>
+                <option value="Personal Brand / Portfolio">Personal Brand or Portfolio</option>
+                <option value="Product / Launch">Product or New Launch</option>
+                <option value="Other">Something Else</option>
+              </select>
+            </div>
+
+            <div>
+              <label for="project-details" class="block text-xs font-mono uppercase tracking-wider text-obsidian font-medium mb-2">
+                What do you need? *
+              </label>
+              <textarea 
+                id="project-details" 
+                name="details" 
+                rows="4" 
+                required
+                placeholder="Describe what you do, who your customers are, and what you want your website to achieve..."
+                class="w-full rounded-xl bg-surface/80 border border-hairline px-4 py-3 text-obsidian placeholder-stone/60 text-sm sm:text-base focus:outline-none focus:border-obsidian focus:bg-alabaster transition-colors resize-none"></textarea>
+            </div>
+
+            <!-- Inline Validation Error Box (No alert()) -->
+            <p id="form-error" class="hidden text-xs font-medium text-vermilion bg-vermilion/10 border border-vermilion/25 rounded-lg px-3.5 py-2.5">
+              Please fill in your name, a valid email address, and a brief note about what you need.
+            </p>
+
+            <button 
+              type="submit"
+              class="w-full inline-flex items-center justify-center gap-2.5 rounded-full bg-obsidian hover:bg-vermilion text-alabaster font-display font-bold text-base py-4 px-6 transition-colors duration-200 cursor-pointer">
+              <span>Request My Free Preview</span>
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3"></path>
+              </svg>
+            </button>
+          </form>
+        </div>
+
+        <!-- Confirmation State (Shown after valid submission) -->
+        <div id="brief-success" class="hidden mt-10 py-8">
+          <div class="w-12 h-12 rounded-2xl bg-obsidian text-alabaster flex items-center justify-center mb-6">
+            <svg class="w-6 h-6 text-emerald-400" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"></path>
+            </svg>
+          </div>
+          <span class="font-mono text-xs uppercase tracking-widest text-vermilion font-medium">sent</span>
+          <h3 class="font-display font-bold text-2xl sm:text-3xl text-obsidian tracking-tight mt-2">
+            We’re on it, <span id="confirm-name">friend</span>.
+          </h3>
+          <p class="text-stone text-base leading-relaxed mt-3">
+            Your brief has been sent directly to our build team. We’ll review your notes and send your live website preview to <strong id="confirm-email" class="text-obsidian font-medium">your inbox</strong> within 24 hours.
+          </p>
+          <div class="mt-8 p-4 rounded-xl bg-surface border border-hairline text-xs text-stone leading-relaxed">
+            No calls scheduled. No follow-up spam. Just direct progress on your site.
+          </div>
+          <button 
+            type="button" 
+            id="reset-brief-btn"
+            class="mt-8 inline-flex items-center justify-center rounded-full border border-obsidian text-obsidian hover:bg-obsidian hover:text-alabaster font-display font-semibold text-sm px-6 py-3 transition-colors cursor-pointer">
+            Done
+          </button>
+        </div>
+      </div>
+
+      <!-- Drawer Footer Note -->
+      <div class="pt-6 border-t border-hairline mt-8 flex items-center justify-between text-xs text-stone font-mono">
+        <span>24hWeb · Anti-Agency</span>
+        <span>Fast, never rushed.</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- INTERACTIVE BEHAVIOR SCRIPT                                           -->
+  <!-- ===================================================================== -->
+  <script data-cfasync="false">
+    document.addEventListener('DOMContentLoaded', () => {
+      // 1. Subtle Scroll Reveal Observer
+      const revealElements = document.querySelectorAll('.reveal');
+      if ('IntersectionObserver' in window) {
+        const observer = new IntersectionObserver((entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('is-visible');
+              observer.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.12 });
+
+        revealElements.forEach((el) => observer.observe(el));
+      } else {
+        revealElements.forEach((el) => el.classList.add('is-visible'));
+      }
+
+      // 2. Interactive FAQ Accordion
+      const accordionItems = document.querySelectorAll('.accordion-item');
+      accordionItems.forEach((item) => {
+        const trigger = item.querySelector('.accordion-trigger');
+        trigger.addEventListener('click', () => {
+          const isOpen = item.getAttribute('data-open') === 'true';
+          // Close all items for crisp editorial focus
+          accordionItems.forEach((other) => other.setAttribute('data-open', 'false'));
+          // Toggle clicked item
+          item.setAttribute('data-open', isOpen ? 'false' : 'true');
+        });
+      });
+
+      // 3. Project Brief Drawer Controls
+      const drawer = document.getElementById('brief-drawer');
+      const openButtons = document.querySelectorAll('[data-open-drawer]');
+      const closeButton = document.getElementById('close-drawer');
+      const nameInput = document.getElementById('client-name');
+
+      // Set current year in footer
+      const yearEl = document.getElementById('year');
+      if (yearEl) {
+        yearEl.textContent = new Date().getFullYear();
+      }
+
+      const openDrawer = () => {
+        if (!drawer) return;
+        drawer.classList.add('open');
+        document.body.style.overflow = 'hidden';
+        setTimeout(() => {
+          const formContainer = document.getElementById('brief-form-container');
+          if (nameInput && formContainer && !formContainer.classList.contains('hidden')) {
+            nameInput.focus();
+          }
+        }, 250);
+      };
+
+      const closeDrawer = () => {
+        if (!drawer) return;
+        drawer.classList.remove('open');
+        document.body.style.overflow = '';
+      };
+
+      openButtons.forEach((btn) => btn.addEventListener('click', openDrawer));
+      if (closeButton) {
+        closeButton.addEventListener('click', closeDrawer);
+      }
+      if (drawer) {
+        drawer.addEventListener('click', (e) => {
+          if (e.target === drawer) {
+            closeDrawer();
+          }
+        });
+      }
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && drawer && drawer.classList.contains('open')) {
+          closeDrawer();
+        }
+      });
+
+      // 4. Friction-Free Brief Form Submission & Inline Validation
+      const briefForm = document.getElementById('brief-form');
+      const formError = document.getElementById('form-error');
+      const formContainer = document.getElementById('brief-form-container');
+      const successContainer = document.getElementById('brief-success');
+      const confirmName = document.getElementById('confirm-name');
+      const confirmEmail = document.getElementById('confirm-email');
+      const resetBriefBtn = document.getElementById('reset-brief-btn');
+
+      if (briefForm) {
+        const submitBtn = briefForm.querySelector('button[type="submit"]');
+        const submitBtnText = submitBtn ? submitBtn.querySelector('span') : null;
+
+        briefForm.addEventListener('submit', async (e) => {
+          e.preventDefault();
+          const nameVal = document.getElementById('client-name').value.trim();
+          const emailVal = document.getElementById('client-email').value.trim();
+          const typeVal = document.getElementById('project-type').value;
+          const projectVal = document.getElementById('project-details').value.trim();
+          const emailValid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailVal);
+
+          if (!nameVal || !emailValid || !projectVal) {
+            formError.textContent = 'Please fill in your name, a valid email address, and a brief note about what you need.';
+            formError.classList.remove('hidden');
+            return;
+          }
+
+          formError.classList.add('hidden');
+          if (submitBtn) submitBtn.disabled = true;
+          if (submitBtnText) submitBtnText.textContent = 'Sending...';
+
+          try {
+            const response = await fetch('https://formsubmit.co/ajax/oelmayaoui@gmail.com', {
+              method: 'POST',
+              headers: {
+                'Content-Type': 'application/json',
+                'Accept': 'application/json'
+              },
+              body: JSON.stringify({
+                _subject: `New 24hWeb Brief from ${nameVal}`,
+                _template: 'table',
+                _replyto: emailVal,
+                _captcha: 'false',
+                Name: nameVal,
+                Email: emailVal,
+                'Project Type': typeVal,
+                Details: projectVal
+              })
+            });
+
+            if (!response.ok) {
+              throw new Error('Submission failed');
+            }
+            const data = await response.json().catch(() => ({}));
+            if (data && data.success === false) {
+              throw new Error(data.message || 'FormSubmit rejected submission');
+            }
+
+            confirmName.textContent = nameVal.split(' ')[0];
+            confirmEmail.textContent = emailVal;
+
+            formContainer.classList.add('hidden');
+            successContainer.classList.remove('hidden');
+          } catch (err) {
+            formError.textContent = 'Could not send right now. Please try again or email oelmayaoui@gmail.com directly.';
+            formError.classList.remove('hidden');
+          } finally {
+            if (submitBtn) submitBtn.disabled = false;
+            if (submitBtnText) submitBtnText.textContent = 'Request My Free Preview';
+          }
+        });
+      }
+
+      if (resetBriefBtn) {
+        resetBriefBtn.addEventListener('click', () => {
+          briefForm.reset();
+          successContainer.classList.add('hidden');
+          formContainer.classList.remove('hidden');
+          closeDrawer();
+        });
+      }
+    });
+  </script>
+</body>
+</html>
